@@ -1,21 +1,23 @@
-from transformers import pipeline
+"""Quick demo: classify a few sample sentences.
 
-def main():
-    sentiment = pipeline(
-        "sentiment-analysis",
-        model="distilbert-base-uncased-finetuned-sst-2-english"
-    )
+Run with ``python inference.py``. For your own text use ``python -m bert_sentiment``.
+"""
 
-    tests = [
-        "I really love this movie",
-        "This film is terrible",
-        "Amazing acting and story",
-        "I will never watch this again"
-    ]
+from bert_sentiment import SentimentAnalyzer
 
-    for text in tests:
-        result = sentiment(text)[0]
-        print(f"{text} -> {result['label']} ({result['score']:.4f})")
+TESTS = [
+    "I really love this movie",
+    "This film is terrible",
+    "Amazing acting and story",
+    "I will never watch this again",
+]
+
+
+def main() -> None:
+    analyzer = SentimentAnalyzer()
+    for result in analyzer.predict(TESTS):
+        print(f"{result.text} -> {result.label} ({result.score:.4f})")
+
 
 if __name__ == "__main__":
     main()

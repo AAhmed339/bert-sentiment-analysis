@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BERT Sentiment Analysis · Ahmed Aljabri</title>
+<meta name="description" content="Classify English text as positive or negative with DistilBERT fine-tuned on SST-2, running fully in the browser. Includes word-level explanations and a reproducible SST-2 evaluation.">
+<meta name="author" content="Ahmed Aljabri">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead__row">
+    <p class="kicker" data-i18n="kicker">Transformer NLP · DistilBERT · SST-2</p>
+    <button id="lang" class="lang" type="button" aria-label="Switch language">العربية</button>
+  </div>
+  <div class="wrap">
+    <h1 data-i18n="title">Sentiment, read closely</h1>
+    <p class="lede" data-i18n="lede">A DistilBERT model fine-tuned on movie reviews decides whether English text is positive or negative. It runs entirely in your browser, and it shows which words moved the decision.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="desk" aria-labelledby="try-h">
+    <h2 id="try-h" data-i18n="tryTitle">Try a sentence</h2>
+    <label for="input" class="sr-only" data-i18n="inputLabel">English text to analyse</label>
+    <textarea id="input" dir="ltr" lang="en" rows="3" maxlength="600" spellcheck="false">The cast was brilliant but the plot was awful</textarea>
+    <div class="chips" id="examples" aria-label="Examples"></div>
+    <div class="actions">
+      <button id="run" class="primary" type="button" data-i18n="analyse">Analyse</button>
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="hint" data-i18n="hint">The model reads English only. Interface text is translated; predictions are not.</p>
+
+    <article id="result" class="result" hidden aria-live="polite">
+      <div class="verdict">
+        <span id="label" class="label"></span>
+        <span id="conf" class="conf"></span>
+      </div>
+      <div class="spectrum" aria-hidden="true">
+        <span class="spectrum__neg" data-i18n="negative">Negative</span>
+        <div class="spectrum__track"><div id="marker" class="spectrum__marker"></div></div>
+        <span class="spectrum__pos" data-i18n="positive">Positive</span>
+      </div>
+      <p id="probs" class="probs"></p>
+      <h3 data-i18n="wordsTitle">Which words mattered</h3>
+      <p id="words" class="words" dir="ltr" lang="en"></p>
+      <p class="hint" data-i18n="wordsHint">Each word is removed in turn and the sentence is scored again. Green words pushed toward positive, red words toward negative; stronger colour means a bigger shift.</p>
+    </article>
+  </section>
+
+  <section class="batch" aria-labelledby="batch-h">
+    <h2 id="batch-h" data-i18n="batchTitle">Score a list</h2>
+    <p data-i18n="batchLede">One sentence per line, up to 50 lines.</p>
+    <label for="batchInput" class="sr-only" data-i18n="batchTitle">Score a list</label>
+    <textarea id="batchInput" dir="ltr" lang="en" rows="5">I really love this movie
+This film is terrible
+Amazing acting and story
+I will never watch this again</textarea>
+    <div class="actions"><button id="batchRun" type="button" data-i18n="scoreAll">Score all</button></div>
+    <div class="table-scroll">
+      <table id="batchTable" hidden>
+        <thead><tr><th data-i18n="colText">Text</th><th data-i18n="colLabel">Label</th><th data-i18n="colPos">P(positive)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ledger" aria-labelledby="eval-h">
+    <h2 id="eval-h" data-i18n="evalTitle">How good is it?</h2>
+    <p data-i18n="evalLede">Measured with the Python model on the 872-sentence SST-2 validation split, with the model and dataset pinned to exact revisions.</p>
+    <div class="stats" id="stats"></div>
+    <div class="ledger__grid">
+      <figure class="cm">
+        <figcaption data-i18n="cmTitle">Confusion matrix</figcaption>
+        <table id="cm" class="cm__table"></table>
+      </figure>
+      <div class="misses">
+        <h3 data-i18n="missTitle">Confident mistakes</h3>
+        <p class="hint" data-i18n="missHint">Highest-confidence errors. Most involve contrast, irony or negation spread across a long sentence.</p>
+        <ol id="misses" dir="ltr" lang="en"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <p><strong>Ahmed Aljabri</strong> · <span data-i18n="role">Data Analytics | Business Intelligence | Artificial Intelligence</span></p>
+    <p><a href="https://github.com/AAhmed339/bert-sentiment-analysis">GitHub repository</a> · <a href="https://github.com/AAhmed339">github.com/AAhmed339</a> · <a href="https://aahmed339.github.io">aahmed339.github.io</a></p>
+    <p class="hint" data-i18n="modelNote">Browser model: 8-bit ONNX export of the same checkpoint, so scores can differ slightly from the Python version.</p>
+  </div>
+</footer>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
